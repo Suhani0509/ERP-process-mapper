@@ -1,0 +1,132 @@
+{
+  "id": "proc-p2p-01",
+  "name": "Manufacturing Procurement-to-Payment Workflow",
+  "description": "End-to-end procurement workflow across Production, Procurement, Finance, and Warehouse using ERP and SAP Ariba.",
+  "steps": [
+    {
+      "id": "step-1",
+      "name": "Purchase Requisition",
+      "description": "Create material purchase requisition from production schedule.",
+      "department": "Production",
+      "responsible_role": "Production Planner",
+      "system": "ERP",
+      "expected_duration_hours": 2.0,
+      "actual_duration_hours": 2.0,
+      "step_type": "initiation"
+    },
+    {
+      "id": "step-2",
+      "name": "Supplier Sourcing",
+      "description": "Identify and shortlist qualified suppliers for requested materials.",
+      "department": "Procurement",
+      "responsible_role": "Sourcing Specialist",
+      "system": "SAP Ariba",
+      "expected_duration_hours": 8.0,
+      "actual_duration_hours": 10.0,
+      "step_type": "task"
+    },
+    {
+      "id": "step-3",
+      "name": "Supplier Verification",
+      "description": "Verify supplier compliance, pricing, and delivery capability.",
+      "department": "Procurement",
+      "responsible_role": "Supplier Manager",
+      "system": "SAP Ariba",
+      "expected_duration_hours": 4.0,
+      "actual_duration_hours": 4.0,
+      "step_type": "verification"
+    },
+    {
+      "id": "step-4",
+      "name": "Manager Approval",
+      "description": "Review budget impact and approve procurement request.",
+      "department": "Finance",
+      "responsible_role": "Procurement Manager",
+      "system": "ERP",
+      "expected_duration_hours": 4.0,
+      "actual_duration_hours": 48.0,
+      "step_type": "approval"
+    },
+    {
+      "id": "step-5",
+      "name": "Purchase Order Creation",
+      "description": "Generate and issue formal purchase order to selected supplier.",
+      "department": "Procurement",
+      "responsible_role": "Procurement Executive",
+      "system": "ERP",
+      "expected_duration_hours": 2.0,
+      "actual_duration_hours": 2.0,
+      "step_type": "task"
+    },
+    {
+      "id": "step-6",
+      "name": "Goods Receipt",
+      "description": "Receive, inspect, and log delivered materials in warehouse.",
+      "department": "Warehouse",
+      "responsible_role": "Warehouse Manager",
+      "system": "ERP",
+      "expected_duration_hours": 4.0,
+      "actual_duration_hours": 5.0,
+      "step_type": "task"
+    },
+    {
+      "id": "step-7",
+      "name": "Invoice Matching",
+      "description": "Perform 3-way match between PO, goods receipt, and supplier invoice.",
+      "department": "Finance",
+      "responsible_role": "Accounts Executive",
+      "system": "ERP",
+      "expected_duration_hours": 4.0,
+      "actual_duration_hours": 4.0,
+      "step_type": "verification"
+    },
+    {
+      "id": "step-8",
+      "name": "Payment",
+      "description": "Execute supplier payment upon verified invoice.",
+      "department": "Finance",
+      "responsible_role": "Finance Manager",
+      "system": "ERP",
+      "expected_duration_hours": 24.0,
+      "actual_duration_hours": 24.0,
+      "step_type": "payment"
+    }
+  ],
+  "connections": [
+    {
+      "from_step_id": "step-1",
+      "to_step_id": "step-2",
+      "label": "Requisition Submitted"
+    },
+    {
+      "from_step_id": "step-2",
+      "to_step_id": "step-3",
+      "label": "Shortlist Ready"
+    },
+    {
+      "from_step_id": "step-3",
+      "to_step_id": "step-4",
+      "label": "Supplier Verified"
+    },
+    {
+      "from_step_id": "step-4",
+      "to_step_id": "step-5",
+      "label": "Approved"
+    },
+    {
+      "from_step_id": "step-5",
+      "to_step_id": "step-6",
+      "label": "PO Issued"
+    },
+    {
+      "from_step_id": "step-6",
+      "to_step_id": "step-7",
+      "label": "Goods Received"
+    },
+    {
+      "from_step_id": "step-7",
+      "to_step_id": "step-8",
+      "label": "Invoice Matched"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowMap – ERP Process Mapper</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>FlowMap – ERP Process Mapper</h1>
+      <p id="process-subtitle" class="subtitle">Loading process...</p>
+    </div>
+    <div class="topbar-actions">
+      <a href="/docs" target="_blank" class="btn btn-secondary">Swagger Docs (/docs)</a>
+      <button id="refresh-btn" class="btn btn-secondary">Refresh</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Statistics -->
+    <section class="panel">
+      <h2>Workflow Statistics</h2>
+      <div id="stats-grid" class="stats-grid"></div>
+    </section>
+
+    <!-- Visual Workflow Map -->
+    <section class="panel">
+      <h2>Workflow Map</h2>
+      <div id="workflow-map" class="workflow-map"></div>
+    </section>
+
+    <!-- Steps List -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Workflow Steps</h2>
+        <button id="open-add-btn" class="btn btn-primary">+ Add Step</button>
+      </div>
+      <div id="steps-container" class="steps-list"></div>
+    </section>
+
+    <!-- Analysis & Handoffs -->
+    <section class="two-col">
+      <div class="panel">
+        <h2>Department &amp; System Handoffs</h2>
+        <div id="handoffs-container"></div>
+      </div>
+      <div class="panel">
+        <h2>Bottleneck Report</h2>
+        <pre id="report-output" class="report-box">Loading report...</pre>
+      </div>
+    </section>
+
+    <!-- Add / Edit Step Form -->
+    <section id="form-panel" class="panel hidden">
+      <div class="panel-header">
+        <h2 id="form-title">Add Workflow Step</h2>
+        <button id="cancel-form-btn" class="btn btn-secondary">Cancel</button>
+      </div>
+      <form id="step-form" class="step-form">
+        <input type="hidden" id="edit-step-id" />
+        <div class="form-grid">
+          <label>
+            Step Name *
+            <input type="text" id="step-name" required placeholder="e.g. Quality Inspection" />
+          </label>
+          <label>
+            Department *
+            <input type="text" id="step-department" required placeholder="e.g. Quality" />
+          </label>
+          <label>
+            System *
+            <input type="text" id="step-system" required placeholder="e.g. ERP or SAP Ariba" />
+          </label>
+          <label>
+            Responsible Role
+            <input type="text" id="step-role" placeholder="Leave blank to test missing owner" />
+          </label>
+          <label>
+            Step Type *
+            <select id="step-type">
+              <option value="task">Task</option>
+              <option value="initiation">Initiation</option>
+              <option value="verification">Verification</option>
+              <option value="approval">Approval</option>
+              <option value="payment">Payment</option>
+            </select>
+          </label>
+          <label>
+            Expected Duration (hours) *
+            <input type="number" id="step-expected" min="0" step="0.5" required value="4" />
+          </label>
+          <label>
+            Actual Duration (hours) *
+            <input type="number" id="step-actual" min="0" step="0.5" required value="4" />
+          </label>
+          <label class="full-width">
+            Description
+            <input type="text" id="step-description" placeholder="Brief description of this step" />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Step</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
